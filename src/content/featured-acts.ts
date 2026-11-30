@@ -26,4 +26,14 @@ export const featuredActs: FeaturedAct[] = [
     imageAlt:
       'Ladies Legends show poster — neon marquee lettering over a purple stage with a disco ball and spotlights',
   },
+  {
+    id: '80s-legends',
+    name: "80's Legends",
+    blurb:
+      "Friday night, back in the '80s: Joan Jett, Jon Bon Jovi, Pat Benatar, David Lee Roth, Blondie, Cher, Tina Turner, Madonna, Rick Astley and a Michael Jackson dance tribute. See upcoming shows and get tickets.",
+    href: '/80s-legends/',
+    imageSrc: '/80s-legends/80s-legends-card.webp',
+    imageAlt:
+      "80's Legends live tribute show: Madonna, Joan Jett, Michael Jackson, Tina Turner, Pat Benatar and Cher tribute performers over a neon sunset grid",
+  },
 ];
