@@ -8,8 +8,10 @@
  */
 import type { Env } from './types.ts';
 import { NO_STORE, adminPasscode, isAuthorized, jsonResponse } from './http.ts';
+import { CANONICAL_ORIGIN } from './canonical-host.ts';
 
-const SITE = 'https://djkmdlegends.com';
+// Old printed QR codes hit djkmdlegends.com/go/… and land on the canonical host (LGD-44).
+const SITE = CANONICAL_ORIGIN;
 
 /**
  * Where each campaign link sends the visitor. One line per campaign — a new

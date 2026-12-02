@@ -4,9 +4,9 @@ Marketing website for **DJKMD Legends**, a live celebrity impersonator and tribu
 
 | Deployable | Source | Hosted at |
 | --- | --- | --- |
-| Public site | `src/` | `https://djkmdlegends.com` (Cloudflare Pages `legends-website`) |
+| Public site | `src/` | `https://legendslivemusic.com` (canonical since LGD-44; Cloudflare Pages `legends-website`). `djkmdlegends.com` + `www` pages 301 there — see `docs/DOMAIN_MOVE.md` |
 | Admin PWA (staff console) | `admin/` | `https://admin.djkmdlegends.com` (Cloudflare Pages `legends-admin`, installable, `noindex`) |
-| Booking/API worker | `worker/` | `djkmdlegends.com/api/*` **and** `admin.djkmdlegends.com/api/*` |
+| Booking/API worker | `worker/` | `/api/*` + `/go/*` on `legendslivemusic.com`, `djkmdlegends.com` (+ `www`) and `admin.djkmdlegends.com`; also the host redirects (`worker/src/canonical-host.ts`) |
 
 ## Stack
 
@@ -109,7 +109,7 @@ cp worker/.dev.vars.example worker/.dev.vars
 
 These are read automatically by `wrangler dev`. In production they are stored as Cloudflare Worker secrets (`wrangler secret put`).
 
-**Worker bindings** (`worker/wrangler.toml`): KV namespaces `MAILING_LIST`, `GUESTLIST`, `EVENTS` (custom events + seating-chart layouts), R2 bucket `EVENT_IMAGES` (show images), and D1 database `SEATING` (`legends-seating`: per-show seat state + checkout holds for reserved-seating shows, v0.5 — schema in `worker/migrations/`, apply with `make d1-migrate-remote` under the shared Cloudflare token; design in `docs/v0.5/seating-chart/`). See `docs/v0.2/event_form/` for the event-form feature. The worker has three routes (`djkmdlegends.com/api/*`, `www.djkmdlegends.com/api/*`, `admin.djkmdlegends.com/api/*` — `www` is a Pages custom domain, not a redirect, so it needs its own route); `ALLOWED_ORIGINS` lists the public, admin, and local dev origins.
+**Worker bindings** (`worker/wrangler.toml`): KV namespaces `MAILING_LIST`, `GUESTLIST`, `EVENTS` (custom events + seating-chart layouts), R2 bucket `EVENT_IMAGES` (show images), and D1 database `SEATING` (`legends-seating`: per-show seat state + checkout holds for reserved-seating shows, v0.5 — schema in `worker/migrations/`, apply with `make d1-migrate-remote` under the shared Cloudflare token; design in `docs/v0.5/seating-chart/`). See `docs/v0.2/event_form/` for the event-form feature. The worker's routes are listed and explained in `worker/wrangler.toml` (LGD-44: `/api/*` + `/go/*` on every public host, plus redirect-only catch-alls on `djkmdlegends.com`, `www.djkmdlegends.com` and `www.legendslivemusic.com`; the Square webhook, calendar feed and unsubscribe links stay on `djkmdlegends.com`); `ALLOWED_ORIGINS` lists the public, admin, and local dev origins — the first entry is the canonical origin used for Square's return URL and email links.
 
 ## Build
 

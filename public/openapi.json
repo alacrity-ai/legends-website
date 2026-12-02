@@ -3,9 +3,9 @@
   "info": {
     "title": "DJKMD Legends API",
     "version": "0.3.0",
-    "description": "API for the DJKMD Legends website (Cloudflare Worker at `djkmdlegends.com/api/*`).\n\nCovers the event/ticketing system. Under the v0.3 \"Option E\" model, creating a show makes **no** Square calls — it just stores ticket price configs plus an optional capacity. Checkout links are minted on demand by `POST /api/events/{id}/checkout`, priced for the quantity the buyer picks on the site's stepper. A signed Square webhook auto-builds the door roster and advances the sold counter (flipping the show to \"Sold Out\" at capacity).\n\nAlso covers the public events feed, booking inquiry, mailing-list, and door-check-in endpoints. Admin endpoints are gated by a shared passcode sent as a Bearer token; CORS is restricted to the site's own origins."
+    "description": "API for the DJKMD Legends website (Cloudflare Worker at `legendslivemusic.com/api/*`).\n\nCovers the event/ticketing system. Under the v0.3 \"Option E\" model, creating a show makes **no** Square calls — it just stores ticket price configs plus an optional capacity. Checkout links are minted on demand by `POST /api/events/{id}/checkout`, priced for the quantity the buyer picks on the site's stepper. A signed Square webhook auto-builds the door roster and advances the sold counter (flipping the show to \"Sold Out\" at capacity).\n\nAlso covers the public events feed, booking inquiry, mailing-list, and door-check-in endpoints. Admin endpoints are gated by a shared passcode sent as a Bearer token; CORS is restricted to the site's own origins."
   },
-  "servers": [{ "url": "https://djkmdlegends.com" }],
+  "servers": [{ "url": "https://legendslivemusic.com" }],
   "tags": [
     { "name": "Events (public)", "description": "Unauthenticated endpoints the website itself uses, including dynamic checkout." },
     { "name": "Events (admin)", "description": "Passcode-gated event management. Creation makes no Square calls; checkout links are minted on demand." },
