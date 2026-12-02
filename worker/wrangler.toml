@@ -4,7 +4,7 @@ compatibility_date = "2025-01-01"
 workers_dev = false
 preview_urls = false
 
-# Public site: the marketing SPA calls the API cross-origin (CORS below).
+# Old public host: the Square webhook, calendar subscriptions and unsubscribe links live here.
 [[routes]]
 pattern = "djkmdlegends.com/api/*"
 zone_name = "djkmdlegends.com"
@@ -32,6 +32,33 @@ zone_name = "djkmdlegends.com"
 
 [[routes]]
 pattern = "www.djkmdlegends.com/go/*"
+zone_name = "djkmdlegends.com"
+
+# legendslivemusic.com is the canonical public host (LGD-44, docs/DOMAIN_MOVE.md).
+# The apex is a Pages custom domain like djkmdlegends.com was; these two routes
+# give it the API and campaign links.
+[[routes]]
+pattern = "legendslivemusic.com/api/*"
+zone_name = "legendslivemusic.com"
+
+[[routes]]
+pattern = "legendslivemusic.com/go/*"
+zone_name = "legendslivemusic.com"
+
+# Catch-alls that only redirect (src/canonical-host.ts): www.legendslivemusic.com
+# → apex; djkmdlegends.com + www pages → legendslivemusic.com. The more specific
+# /api/* and /go/* routes above still match first, and old-host static files
+# pass through to Pages. ROLLBACK: delete the two djkmdlegends.com catch-alls.
+[[routes]]
+pattern = "www.legendslivemusic.com/*"
+zone_name = "legendslivemusic.com"
+
+[[routes]]
+pattern = "djkmdlegends.com/*"
+zone_name = "djkmdlegends.com"
+
+[[routes]]
+pattern = "www.djkmdlegends.com/*"
 zone_name = "djkmdlegends.com"
 
 [[kv_namespaces]]
@@ -75,7 +102,8 @@ migrations_dir = "migrations"
 
 [vars]
 BOOKING_EMAIL = "booking@djkmdlegends.com"
-ALLOWED_ORIGINS = "https://djkmdlegends.com,https://www.djkmdlegends.com,https://admin.djkmdlegends.com,http://localhost:5173,http://localhost:5174"
+# First entry = primaryOrigin(): Square checkout return, ticket-email links, .ics URLs.
+ALLOWED_ORIGINS = "https://legendslivemusic.com,https://www.legendslivemusic.com,https://djkmdlegends.com,https://www.djkmdlegends.com,https://admin.djkmdlegends.com,http://localhost:5173,http://localhost:5174"
 GOOGLE_CALENDAR_ID = "c_f31ec573a399824b85486344a243eb27e6742ef72157c2240a8723ad89987594@group.calendar.google.com"
 # Square: API base is selected by this var. Real token/location are secrets (wrangler secret put).
 SQUARE_ENVIRONMENT = "production"

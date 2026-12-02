@@ -26,7 +26,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_BOOKING_API_URL: ${{ secrets.VITE_BOOKING_API_URL }}
+          # Public value, not a secret: the canonical host serves /api/* itself (LGD-44),
+          # so the site's API calls are same-origin there.
+          VITE_BOOKING_API_URL: https://legendslivemusic.com
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://djkmdlegends.com/sitemap.xml
+Sitemap: https://legendslivemusic.com/sitemap.xml

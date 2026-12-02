@@ -6,7 +6,7 @@ import qrcode from 'qrcode-generator';
  * host sends the customer to the staff passcode screen (LGD-31). The admin app
  * takes no build-time config, so the public origin is a constant here.
  */
-const SITE = 'https://djkmdlegends.com';
+const SITE = 'https://legendslivemusic.com';
 
 /**
  * The share/QR target that opens a show with the quantity stepper.

@@ -59,7 +59,7 @@ function calendarLines(body: string[], name: string): string[] {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeIcs(name)}`,
-    'X-WR-CALDESC:Upcoming live shows from DJKMD Legends. Tickets at djkmdlegends.com.',
+    'X-WR-CALDESC:Upcoming live shows from DJKMD Legends. Tickets at legendslivemusic.com.',
     'X-WR-TIMEZONE:America/New_York',
     `X-PUBLISHED-TTL:${REFRESH}`,
     `REFRESH-INTERVAL;VALUE=DURATION:${REFRESH}`,

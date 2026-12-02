@@ -56,7 +56,7 @@ describe('GET /go/:slug', () => {
     const res = await go('/go/valentines-2019');
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('Location')).toBe('https://djkmdlegends.com');
+    expect(res.headers.get('Location')).toBe('https://legendslivemusic.com');
 
     const [row] = await rows();
     expect(row.slug).toBe('valentines-2019');
@@ -67,7 +67,7 @@ describe('GET /go/:slug', () => {
     const res = await go('/go/' + encodeURIComponent('<script>alert(1)</script>'));
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('Location')).toBe('https://djkmdlegends.com');
+    expect(res.headers.get('Location')).toBe('https://legendslivemusic.com');
     expect((await rows())[0].slug).toBe('invalid');
   });
 
@@ -103,7 +103,7 @@ describe('GET /go/e/:eventId — any show, no code change', () => {
     const res = await go(`/go/e/${ID}?s=qr`);
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('Location')).toBe(`https://djkmdlegends.com/?event=${ID}`);
+    expect(res.headers.get('Location')).toBe(`https://legendslivemusic.com/?event=${ID}`);
 
     const [row] = await rows();
     expect(row.slug).toBe(`event:${ID}`);
@@ -124,7 +124,7 @@ describe('GET /go/e/:eventId — any show, no code change', () => {
   it('is case-insensitive about the id and normalises the slug', async () => {
     const res = await go(`/go/e/${ID.toUpperCase()}`);
 
-    expect(res.headers.get('Location')).toBe(`https://djkmdlegends.com/?event=${ID}`);
+    expect(res.headers.get('Location')).toBe(`https://legendslivemusic.com/?event=${ID}`);
     expect((await rows())[0].slug).toBe(`event:${ID}`);
   });
 
@@ -132,7 +132,7 @@ describe('GET /go/e/:eventId — any show, no code change', () => {
     const res = await go('/go/e/128877d7-7ba0');
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('Location')).toBe('https://djkmdlegends.com');
+    expect(res.headers.get('Location')).toBe('https://legendslivemusic.com');
 
     const [row] = await rows();
     expect(row.slug).toBe('event:invalid');
@@ -141,7 +141,7 @@ describe('GET /go/e/:eventId — any show, no code change', () => {
 
   it('works on the /api/go fallback path too', async () => {
     const res = await go(`/api/go/e/${ID}`);
-    expect(res.headers.get('Location')).toBe(`https://djkmdlegends.com/?event=${ID}`);
+    expect(res.headers.get('Location')).toBe(`https://legendslivemusic.com/?event=${ID}`);
   });
 });
 

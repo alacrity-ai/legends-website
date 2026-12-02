@@ -33,6 +33,7 @@ import { fetchUpcomingEvents } from './services/google-calendar.ts';
 import { buildSalesReport, buildShowBuyers } from './sales.ts';
 import { handleAdminCharts } from './charts.ts';
 import { handleAdminClicks, handleGo } from './clicks.ts';
+import { CANONICAL_ORIGIN, decideHost } from './canonical-host.ts';
 import { AttachError, assertSeatingMutable, attachChart, detachChart, resyncChart, stripLayout } from './seating/attach.ts';
 import { HOLD_TTL_MS, attachOrderToHold, confirmHold, deleteShowSeats, findHoldByOrder, getHold, holdSeatIds, occupancy, reassign, type HoldRow } from './seating/db.ts';
 import { HOLD_ID_RE, handleSeatingPublic } from './seating/holds.ts';
@@ -63,6 +64,12 @@ const MAX_CHECKOUT_QTY = 20;
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    // Canonical host (LGD-44): old-host pages 301 to legendslivemusic.com;
+    // old-host static files are served from Pages untouched.
+    const host = decideHost(request);
+    if (host.kind === 'redirect') return host.response;
+    if (host.kind === 'pass-through') return fetch(request);
+
     const corsHeaders = getCorsHeaders(request, env.ALLOWED_ORIGINS);
 
     if (request.method === 'OPTIONS') {
@@ -683,7 +690,7 @@ function unsubscribePage(heading: string, body: string): Response {
 <p style="letter-spacing:0.25em;text-transform:uppercase;font-size:12px;color:#d4af37;margin:0 0 1rem;">DJKMD Legends</p>
 <h1 style="font-size:28px;margin:0 0 1rem;color:#f5f0e6;">${heading}</h1>
 <p style="font-size:16px;line-height:1.6;color:#b8b2a6;margin:0 0 2rem;">${body}</p>
-<a href="https://djkmdlegends.com" style="color:#d4af37;">djkmdlegends.com</a>
+<a href="${CANONICAL_ORIGIN}" style="color:#d4af37;">legendslivemusic.com</a>
 </div></body></html>`;
   return new Response(html, {
     status: 200,
@@ -2054,5 +2061,5 @@ async function handleEventImage(
 
 function primaryOrigin(env: Env): string {
   const first = env.ALLOWED_ORIGINS.split(',')[0]?.trim();
-  return first || 'https://djkmdlegends.com';
+  return first || CANONICAL_ORIGIN;
 }
