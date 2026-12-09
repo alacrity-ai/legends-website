@@ -94,8 +94,6 @@ export const mediaVideos: MediaVideo[] = [
   { id: 'xNO_7JohqFI', label: 'Legends Promo', title: 'DJKMD Legends promo video' },
   // Original promo (https://youtu.be/u_eMzaB6RXM) — supplied by Keith on 2026-08-03.
   { id: 'u_eMzaB6RXM', label: 'Promo 2', title: 'DJKMD Legends promo video (2)' },
-  // "THE RAT PACK" — supplied by Keith on 2026-09-02 (LGD-11).
-  { id: 'zLKgjY1znwc', label: 'The Rat Pack', title: 'The Rat Pack — live tribute performance' },
 ];
 
 export const mediaCaption =

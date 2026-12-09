@@ -38,15 +38,6 @@ export const performers: Performer[] = [
     tags: ['tribute', 'live vocals', 'event-ready'],
   },
   {
-    id: 'sinatra-tribute',
-    name: 'Sinatra Under the Stars',
-    imageSrc: '/assets/images/performer-sinatra.webp',
-    imageAlt: 'Frank Sinatra tribute performer in classic suit',
-    shortDescription:
-      'Timeless Frank Sinatra classics delivered with smooth vocals and old-school charm — perfect for upscale venues and cocktail events.',
-    tags: ['tribute', 'live vocals', 'themed show'],
-  },
-  {
     id: 'bruno-mars',
     name: '24K Bruno',
     imageSrc: '/assets/images/performer-bruno.webp',

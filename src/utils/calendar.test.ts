@@ -68,7 +68,7 @@ describe('monthGrid', () => {
 });
 
 describe('eventsInMonth / groupByDay', () => {
-  const events = [show('2026-12-06', '13:30', 'Rat Pack'), show('2026-11-22', '16:00', 'Divas'), show('2026-11-22', '12:00', 'Matinee'), show('2026-11-01', null, 'TBA')];
+  const events = [show('2026-12-06', '13:30', 'Holiday Show'), show('2026-11-22', '16:00', 'Divas'), show('2026-11-22', '12:00', 'Matinee'), show('2026-11-01', null, 'TBA')];
   it('filters to the month and sorts by date then time', () => {
     expect(eventsInMonth(events, '2026-11').map((e) => e.title)).toEqual(['TBA', 'Matinee', 'Divas']);
     expect(eventsInMonth(events, '2027-01')).toEqual([]);

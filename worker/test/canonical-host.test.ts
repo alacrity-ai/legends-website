@@ -28,13 +28,13 @@ describe('decideHost', () => {
     expectRedirect('https://djkmdlegends.com/', 'https://legendslivemusic.com/');
     expectRedirect('https://djkmdlegends.com/?s=fb-rpx-a', 'https://legendslivemusic.com/?s=fb-rpx-a');
     expectRedirect('https://djkmdlegends.com/80s-legends/', 'https://legendslivemusic.com/80s-legends/');
-    expectRedirect('https://www.djkmdlegends.com/sinatra/?x=1#y', 'https://legendslivemusic.com/sinatra/?x=1');
+    expectRedirect('https://www.djkmdlegends.com/ladies-legends/?x=1#y', 'https://legendslivemusic.com/ladies-legends/?x=1');
     expectRedirect('http://djkmdlegends.com/calendar', 'https://legendslivemusic.com/calendar');
     expectRedirect('https://DJKMDLEGENDS.COM/privacy/', 'https://legendslivemusic.com/privacy/');
   });
 
   it('redirects page-ish files (index.html, robots.txt, sitemap.xml)', () => {
-    expectRedirect('https://djkmdlegends.com/sinatra/index.html', 'https://legendslivemusic.com/sinatra/index.html');
+    expectRedirect('https://djkmdlegends.com/ladies-legends/index.html', 'https://legendslivemusic.com/ladies-legends/index.html');
     expectRedirect('https://djkmdlegends.com/robots.txt', 'https://legendslivemusic.com/robots.txt');
     expectRedirect('https://djkmdlegends.com/sitemap.xml', 'https://legendslivemusic.com/sitemap.xml');
   });

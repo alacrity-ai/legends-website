@@ -18,8 +18,9 @@ const SITE = CANONICAL_ORIGIN;
  * one is a one-line change plus a deploy.
  */
 export const CAMPAIGN_LINKS: Record<string, string> = {
-  // THE RAT PACK, Sat Oct 17 2026 — mailing-list blast + the printed QR cards.
-  ratpack: `${SITE}/?event=128877d7-7ba0-4754-a063-894dcd6c0194`,
+  // Printed QR cards + an email from Oct 2026. That act is retired (2026-12-09),
+  // so the old link now lands on the homepage; the slug stays for click history.
+  ratpack: `${SITE}/`,
 };
 
 /** Slugs and sources we're willing to write to the table. */

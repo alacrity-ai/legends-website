@@ -185,7 +185,7 @@ export default function EventForm({ onUnauthorized }: EventFormProps) {
           rows={5}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Come see Legends perform live! This show features tributes to Frank Sinatra, Cher, and more…"
+          placeholder="Come see Legends perform live! This show features tributes to Cher, Elvis, and more…"
           disabled={submitting}
         />
       </label>

@@ -6,4 +6,7 @@
 /guestlist   https://admin.djkmdlegends.com/checkin   301
 /admin       https://admin.djkmdlegends.com/          301
 /admin/*     https://admin.djkmdlegends.com/:splat    301
+# The Rat Pack page was retired 2026-12-09; old links and shares land on the homepage.
+/sinatra     /   301
+/sinatra/*   /   301
 /* /index.html 200
