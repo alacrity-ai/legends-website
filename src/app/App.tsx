@@ -16,7 +16,7 @@ function MarketingSite() {
   const [showMailingList, setShowMailingList] = useState(false);
   const openMailingList = () => setShowMailingList(true);
 
-  // When the page is loaded with a hash (e.g. arriving from /sinatra at
+  // When the page is loaded with a hash (e.g. arriving from /ladies-legends/ at
   // djkmdlegends.com/#book), the browser tries to scroll before React has
   // rendered the target. Re-scroll after mount, with a couple of retries to
   // account for the async-loading Calendar above the booking form shifting

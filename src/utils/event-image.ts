@@ -7,7 +7,6 @@ import type { CalendarEvent } from '../types/event.ts';
  */
 const LEGACY_IMAGES: Array<{ date: string; src: string }> = [
   { date: '2026-06-14', src: '/assets/images/hero.webp' }, // Legends at the Elks (Billerica)
-  { date: '2026-09-20', src: '/assets/images/sinatra.jpg' }, // Sinatra/Martin/Sammy (Chelmsford)
 ];
 
 /**

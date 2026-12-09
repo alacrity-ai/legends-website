@@ -77,7 +77,7 @@ export function buildShowIcs(record: EventRecord, origin: string, now = new Date
   return foldIcs(calendarLines(showEventLines(record, origin, now), `${record.showName} — DJKMD Legends`));
 }
 
-/** "THE RAT PACK HOLIDAY SPECTACULAR" → "the-rat-pack-holiday-spectacular" for the download filename. */
+/** "THE LADIES TRIBUTE" → "the-ladies-tribute" for the download filename. */
 export function icsFilename(showName: string): string {
   const slug = showName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
   return `${slug || 'legends-show'}.ics`;

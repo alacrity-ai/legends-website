@@ -16,8 +16,6 @@ We serve bars, restaurants, private parties, corporate events, festivals, outdoo
 
 **Dolly Pardon** — A dazzling Dolly Parton tribute packed with country charm, powerhouse vocals, and all the rhinestone glamour your audience deserves.
 
-**Sinatra Under the Stars** — Timeless Frank Sinatra classics delivered with smooth vocals and old-school charm — perfect for upscale venues and cocktail events.
-
 **Miley Mania** — High-energy Miley Cyrus tribute bringing pop anthems, bold stage presence, and non-stop party vibes to any event.
 
 **24K Bruno** — A slick Bruno Mars tribute delivering chart-topping hits, dynamic choreography, and crowd-pleasing funk-pop energy.

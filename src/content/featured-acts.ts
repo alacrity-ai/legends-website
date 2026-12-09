@@ -7,16 +7,6 @@ import type { FeaturedAct } from '../types/featured-act.ts';
  */
 export const featuredActs: FeaturedAct[] = [
   {
-    id: 'sinatra',
-    name: 'The Rat Pack',
-    blurb:
-      'Frank, Dean & Sammy with a live 17-piece orchestra: Joey Chiarenza as Sinatra, Joe Perce as Dean Martin and Lloyd Diamond as Sammy Davis Jr. See upcoming shows and get tickets.',
-    href: '/sinatra/',
-    imageSrc: '/sinatra/joey-chiarenza.jpg',
-    imageAlt:
-      'Frank Sinatra, Dean Martin and Sammy Davis Jr. tribute performers on stage with a live orchestra',
-  },
-  {
     id: 'ladies-legends',
     name: 'Ladies Legends',
     blurb:
